@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>FitStreak — Make movement visible</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="FitStreak home"><span class="brand-mark">F</span><span>FitStreak</span></a>
+      <span class="local-tag"><span class="pulse"></span> Your activity, your pace</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">WEEKLY ACTIVITY DASHBOARD</p>
+          <h1>Small moves.<br><em>Steady momentum.</em></h1>
+          <p class="hero-copy">Keep track of the movement that fits into your day. Every active minute counts.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="hero-number"><strong id="heroMinutes">0</strong><span>MINUTES<br>THIS WEEK</span></div>
+          <span class="spark spark-a">✦</span><span class="spark spark-b">✧</span>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Weekly summary">
+        <article class="stat-card">
+          <div class="stat-top"><span>Total active minutes</span><span class="stat-icon">◷</span></div>
+          <strong id="totalMinutes">0</strong><small>Last 7 days</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Active days</span><span class="stat-icon">▦</span></div>
+          <strong id="activeDays">0<span class="stat-unit">/ 7</span></strong><small>Days with activity</small>
+        </article>
+        <article class="stat-card goal-card">
+          <div class="stat-top"><span>Weekly goal</span><span class="stat-icon">◎</span></div>
+          <strong id="goalDisplay">300</strong><small>Active minutes target</small>
+        </article>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="panel progress-panel">
+          <div class="panel-heading"><div><p class="eyebrow">YOUR WEEK</p><h2>Goal progress</h2></div><span class="week-chip" id="weekLabel">Last 7 days</span></div>
+          <div class="progress-line"><strong id="progressPercent">0%</strong><span id="progressCaption">0 of 300 min</span></div>
+          <div class="progress-track" role="progressbar" aria-label="Weekly goal progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar"><div id="progressFill"></div></div>
+          <div class="progress-foot"><span>0 min</span><span id="goalFoot">300 min goal</span></div>
+          <div class="goal-editor"><label for="goalInput">Weekly target (minutes)</label><div class="goal-controls"><input id="goalInput" type="number" min="1" max="10080" step="1" value="300"><button id="saveGoal" class="button button-light">Update goal</button></div><p class="field-hint">Choose a realistic target that works for your schedule.</p></div>
+        </article>
+
+        <article class="panel chart-panel">
+          <div class="panel-heading"><div><p class="eyebrow">WHAT YOU DID</p><h2>Minutes by activity</h2></div><span class="chart-period">7 DAYS</span></div>
+          <div id="activityChart" class="bar-chart" role="img" aria-label="Chart showing active minutes by activity type"><p class="empty-chart">Log an activity to see your chart.</p></div>
+          <div class="chart-note">Based on your last 7 days</div>
+        </article>
+      </section>
+
+      <section class="panel alerts-panel">
+        <div class="panel-heading"><div><p class="eyebrow">A LITTLE NUDGE</p><h2>Smart alerts</h2></div><span class="alert-symbol">✦</span></div>
+        <div id="alerts" class="alerts-list" aria-live="polite"></div>
+      </section>
+
+      <section class="work-grid">
+        <article class="panel entry-panel" id="entryPanel">
+          <div class="panel-heading"><div><p class="eyebrow">LOG YOUR MOVEMENT</p><h2 id="formTitle">Add an entry</h2></div><span class="form-icon">＋</span></div>
+          <form id="activityForm" novalidate>
+            <input type="hidden" id="editId">
+            <div class="form-row">
+              <label>Date<input type="date" id="activityDate" required></label>
+              <label>Activity<select id="activityType" required>
+                <option value="">Choose activity</option><option>Walking</option><option>Cycling</option><option>Running</option><option>Sports</option><option>Dancing</option><option>Yoga / Stretching</option><option>Other</option>
+              </select></label>
+            </div>
+            <div class="form-row">
+              <label>Active minutes<input type="number" id="minutes" min="1" max="1440" step="1" placeholder="e.g. 25" required></label>
+              <label>Energy after<select id="energy" required><option value="">Choose rating</option><option value="1">1 — Low</option><option value="2">2 — A little</option><option value="3">3 — Okay</option><option value="4">4 — Good</option><option value="5">5 — Great</option></select></label>
+            </div>
+            <p class="form-error" id="formError" role="alert"></p>
+            <div class="form-actions"><button type="submit" class="button button-primary" id="submitButton">Save activity <span>↗</span></button><button type="button" class="button button-quiet hidden" id="cancelEdit">Cancel</button></div>
+          </form>
+        </article>
+
+        <article class="panel history-panel">
+          <div class="panel-heading"><div><p class="eyebrow">YOUR RECORD</p><h2>Activity history</h2></div><span class="history-count" id="historyCount">0 entries</span></div>
+          <div class="filters">
+            <label class="filter-search">Search activity<input type="search" id="searchInput" placeholder="Find an activity…"></label>
+            <label>From<input type="date" id="fromDate"></label>
+            <label>To<input type="date" id="toDate"></label>
+            <button type="button" id="clearFilters" class="button button-quiet filter-clear">Clear</button>
+          </div>
+          <div id="historyList" class="history-list"><div class="empty-state"><span>◌</span><strong>No activity logged yet</strong><p>Add your first entry to start building your history.</p></div></div>
+        </article>
+      </section>
+      <section class="bottom-tools">
+        <p>Saved privately in this browser on this device. No account needed.</p>
+        <div><button id="sampleData" class="text-button">Load sample data</button><span>·</span><button id="clearData" class="text-button danger-text">Clear all data</button></div>
+      </section>
+    </main>
+    <footer><span>FITSTREAK</span><span>Move in a way that feels right for you.</span></footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
